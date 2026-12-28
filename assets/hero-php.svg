@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" role="img" aria-labelledby="php-title php-desc">
+  <title id="php-title">PHP Zero to Hero kod pəncərəsi illüstrasiyası</title>
+  <desc id="php-desc">Orijinal vektor illüstrasiya: server və brauzer arasında PHP məntiq bloku.</desc>
+  <defs>
+    <linearGradient id="phpWin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B2340"/>
+      <stop offset="100%" stop-color="#0B1324"/>
+    </linearGradient>
+    <linearGradient id="phpPill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="glowSea" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#22D3C5" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="24" y="30" width="372" height="202" rx="18" fill="url(#phpWin)" stroke="#3B4268" stroke-width="2"/>
+  <path d="M24 66 H396" stroke="#3B4268" stroke-width="2"/>
+  <circle cx="50" cy="48" r="6" fill="#F87171"/>
+  <circle cx="72" cy="48" r="6" fill="#FBBF24"/>
+  <circle cx="94" cy="48" r="6" fill="#34D399"/>
+  <rect x="120" y="39" width="248" height="18" rx="9" fill="#090F1D" stroke="#2D3557"/>
+
+  <path d="M26 192 Q125 164 210 186 T394 176 V230 H26 Z" fill="url(#glowSea)"/>
+
+  <!-- Original PHP badge (not official logo) -->
+  <g transform="translate(52, 92)">
+    <rect width="124" height="92" rx="16" fill="url(#phpPill)"/>
+    <text x="62" y="44" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="28" font-weight="800">&lt;?php</text>
+    <text x="62" y="72" text-anchor="middle" fill="#E0E7FF" font-family="ui-monospace, monospace" font-size="12" font-weight="700">SERVER LOGIC</text>
+  </g>
+
+  <!-- Flow lines & code lines -->
+  <g stroke="#22D3C5" stroke-width="3" stroke-linecap="round" opacity="0.85">
+    <path d="M188 138 H216" stroke-dasharray="5 5"/>
+    <path d="M210 131 L219 138 L210 145" fill="none"/>
+  </g>
+
+  <g transform="translate(228, 92)">
+    <rect width="142" height="92" rx="14" fill="#101A30" stroke="#3B4268" stroke-width="2"/>
+    <text x="16" y="30" fill="#C4B5FD" font-family="ui-monospace, monospace" font-size="12" font-weight="700">$ad = "Nadir";</text>
+    <text x="16" y="52" fill="#7DD3FC" font-family="ui-monospace, monospace" font-size="12" font-weight="700">echo "Salam,";</text>
+    <text x="16" y="74" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="12" font-weight="700">// → HTML + JSON</text>
+  </g>
+</svg>
