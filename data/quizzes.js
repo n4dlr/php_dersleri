@@ -200,4 +200,60 @@ window.PhpGuide = window.PhpGuide || { sections: [], lessons: [], quizzes: {}, r
     q("Öyrənməni möhkəmləndirən ən güclü addım?", ["Real mini layihə qurmaq", "Yalnız video izləmək", "Kod köçürmək", "Testsiz keçmək"], 0, "Praktika əsasdır."),
     q("Layihələri paylaşıb portfolio qurmaq üçün?", ["Git / GitHub", "USB fləş", "SMS", "PDF"], 0, "İşəgötürənlər real repoya baxır.")
   ];
+  Q[29] = [
+    q("XAMPP olmadan lokal PHP serverini nə başladır?", ["php -S localhost:8000 -t public", "php -r server start", "php --run-web 8000", "open index.php"], 0, "PHP-nin daxili inkişaf serveri öyrənmək üçün kifayətdir."),
+    q("Faylı icra etmədən sintaksis xətasını hansı komanda yoxlayır?", ["php -l app.php", "php -v app.php", "php -m app.php", "php -s app.php"], 0, "-l (lint) flag-ı yalnız sintaksisi yoxlayır."),
+    q("php -S zamanı -t public nəyi təyin edir?", ["Document root qovluğunu", "Terminal şriftini", "MySQL parolunu", "Test müddətini"], 0, "İnternetə yalnız public/ qovluğu açılmalıdır."),
+    q("Aktiv PHP genişlənmələrini hansı komanda göstərir?", ["php -m", "php -x", "php -e", "php -t"], 0, "pdo_mysql, curl və mbstring kimi modulları göstərir."),
+    q("php -S serverini real production saytda işlətmək düzgündürmü?", ["Xeyr, Nginx + PHP-FPM lazımdır", "Bəli, milyon istifadəçi tutur", "Yalnız HTTPS ilə bəli", "Yalnız Windows-da bəli"], 0, "Daxili server yalnız inkişaf və test üçündür.")
+  ];
+  Q[30] = [
+    q("Fayl yükləyən HTML formasında hansı enctype məcburidir?", ["multipart/form-data", "application/json", "text/plain", "application/xml"], 0, "Bu olmadan $_FILES boş massiv qalır."),
+    q("Faylın uzantısına yox, real məzmun tipinə baxan PHP sinfi?", ["finfo (FILEINFO_MIME_TYPE)", "basename()", "strlen()", "trim()"], 0, "finfo fayl baytlarını oxuyub real MIME tipini verir."),
+    q("Yüklənmiş faylı təhlükəsiz köçürən funksiya?", ["move_uploaded_file()", "rename_any_file()", "copy_user_file()", "file_put_contents()"], 0, "Yalnız real HTTP upload olunmuş müvəqqəti faylı köçürür."),
+    q("Yükləmənin xətasız tamamlandığını hansı sabit bildirir?", ["UPLOAD_ERR_OK", "UPLOAD_SUCCESS", "FILE_READY", "ERR_NONE"], 0, "Dəyəri 0-dır və ilk yoxlamadır."),
+    q("İstifadəçinin göndərdiyi fayl adını birbaşa saxlamaq niyə risklidir?", ["Yol və zərərli skript riski yaradır", "Faylı kiçildir", "CSS-i pozur", "RAM-ı doldurur"], 0, "bin2hex(random_bytes(16)) ilə yeni ad verilməlidir.")
+  ];
+  Q[31] = [
+    q("CSRF tokenlərini serverdə hansı funksiya ilə müqayisə etmək düzgündür?", ["hash_equals()", "strcmp()", "=== operatoru", "strpos()"], 0, "Timing hücumlarına qarşı sabit vaxtda müqayisə edir."),
+    q("Kriptoqrafik güclü təsadüfi token nə ilə yaradılır?", ["bin2hex(random_bytes(32))", "rand(1, 9999)", "time()", "uniqid()"], 0, "rand() və time() təxmin edilə bilər."),
+    q("DB parolu kimi sirlər harada saxlanmalıdır?", [".env faylında (Git-dən kənarda)", "index.php-nin başında", "JavaScript faylında", "README.md-də"], 0, ".env faylı .gitignore siyahısında olmalıdır."),
+    q("Git-ə parolsuz şablon kimi hansı fayl əlavə olunur?", [".env.example", ".env.prod", ".env.secret", "passwords.txt"], 0, "Başqa developerlər üçün lazım olan açar adlarını göstərir."),
+    q("CSRF yoxlaması uğursuz olduqda hansı HTTP kodu qaytarılır?", ["403 Forbidden", "200 OK", "301 Redirect", "201 Created"], 0, "İcazəsiz sorğu rədd edilir.")
+  ];
+  Q[32] = [
+    q("Səhv string statusların yerinə PHP 8.1+ hansı konstruksiyanı verir?", ["enum", "goto", "global", "eval"], 0, "Enum yalnız icazəli dəyərləri qəbul edir."),
+    q("Bir neçə sinifdə ortaq metodları təkrar yazmadan paylaşmaq üçün?", ["trait", "namespace", "const", "return"], 0, "use TraitName; ilə sinfə əlavə olunur."),
+    q("Abstract sinifdən birbaşa new ilə obyekt yaratmaq olarmı?", ["Xeyr, yalnız extends edən sinifdən", "Bəli, həmişə olar", "Yalnız static metod varsa", "Yalnız PHP 7-də"], 0, "Abstract sinif yalnız baza şablonudur."),
+    q("Backed Enum nümunəsi hansıdır?", ["enum Role: string { ... }", "enum Role = [];", "string enum Role()", "define('Role', enum)"], 0, "Dəyərini ->value ilə oxumaq olur."),
+    q("Enum-la birlikdə bütün halları səliqəli yoxlayan ifadə?", ["match ($status)", "while ($status)", "foreach ($status)", "include ($status)"], 0, "match sərt müqayisə və tamlıq yoxlaması verir.")
+  ];
+  Q[33] = [
+    q("Müasir PHP tətbiqlərində bütün sorğular hansı tək fayla düşür?", ["public/index.php", "src/db.php", "views/footer.php", ".env"], 0, "Bu yanaşma Front Controller adlanır."),
+    q("MVC-də SQL sorğuları və biznes məntiqi harada olmalıdır?", ["Model / Repository qatında", "HTML View faylında", "CSS faylında", "JavaScript alert-də"], 0, "View yalnız hazır datanı göstərməlidir."),
+    q("URL-dən query string olmadan təmiz path çıxaran funksiya?", ["parse_url($uri, PHP_URL_PATH)", "explode(' ', $uri)", "strip_tags($uri)", "basename($uri)"], 0, "/users?page=2 sətrindən /users qaytarır."),
+    q("Tapılmayan route üçün hansı HTTP statusu göndərilir?", ["404", "200", "204", "302"], 0, "http_response_code(404); istifadə olunur."),
+    q(".env və src/ qovluqları public/ qovluğundan harada qalmalıdır?", ["Kənarda (üst qovluqda)", "public/images içində", "public/css içində", "public/index.html-də"], 0, "İstifadəçilər mənbə kodu birbaşa aça bilməməlidir.")
+  ];
+  Q[34] = [
+    q("Birdən çox SQL yazmasını bölünməz (ya hamısı, ya heç biri) edən mexanizm?", ["PDO Transaction", "HTML Form", "Cookie", "Session"], 0, "beginTransaction(), commit() və rollBack() ilə idarə olunur."),
+    q("Transaction zamanı xəta baş verəndə nə çağırılmalıdır?", ["$pdo->rollBack()", "$pdo->commit()", "$pdo->drop()", "$pdo->reset()"], 0, "Yarımçıq dəyişiklikləri geri qaytarır."),
+    q("foreach içində hər element üçün ayrı SELECT atmaq nə adlanır?", ["N+1 sorğu problemi", "XSS hücumu", "CSRF xətası", "PSR-12"], 0, "JOIN ilə bir sorğuda həll edilir."),
+    q("LIMIT və OFFSET dəyərləri prepared sorğuda necə bağlanmalıdır?", ["PDO::PARAM_INT ilə", "PDO::PARAM_BOOL ilə", "SQL sətrinə yapışdıraraq", "Base64 ilə"], 0, "Bəzi sürücülər string LIMIT-də xəta verir."),
+    q("$page = 3 və $limit = 10 olduqda OFFSET neçədir?", ["20", "30", "10", "3"], 0, "($page - 1) * $limit = 2 * 10 = 20.")
+  ];
+  Q[35] = [
+    q("cURL cavabını ekrana yazmaq əvəzinə dəyişənə qaytarmaq üçün?", ["CURLOPT_RETURNTRANSFER => true", "CURLOPT_PRINT => false", "CURLOPT_ECHO => false", "CURLOPT_CACHE => true"], 0, "Əks halda curl_exec() nəticəni birbaşa çap edir."),
+    q("Xarici API ilişdikdə saytın donmaması üçün nə təyin olunur?", ["CURLOPT_TIMEOUT", "CURLOPT_COLOR", "CURLOPT_COOKIE", "CURLOPT_SIZE"], 0, "Məsələn, 5 saniyəlik maksimum gözləmə."),
+    q("HTTP cavab status kodunu (200, 404, 500) almaq üçün?", ["curl_getinfo($ch, CURLINFO_HTTP_CODE)", "curl_status($ch)", "http_get_code($ch)", "curl_code()"], 0, "200–299 aralığı uğurlu sayılır."),
+    q("CURLOPT_SSL_VERIFYPEER => false yazmaq niyə təhlükəlidir?", ["MITM hücumuna yol açır", "Faylı silir", "JSON-u pozur", "RAM-ı azaldır"], 0, "SSL sertifikat yoxlaması həmişə açıq qalmalıdır."),
+    q("Authorization başlığında göndərilən API açarı adətən nə adlanır?", ["Bearer Token", "GET Param", "CSS Variable", "DSN"], 0, "Authorization: Bearer <token> formatında gedir.")
+  ];
+  Q[36] = [
+    q("PHPUnit-də həm dəyəri, həm tipi (===) yoxlayan metod?", ["assertSame()", "assertLike()", "assertMaybe()", "assertRough()"], 0, "'5' və 5 fərqli tip sayılır."),
+    q("PHPUnit-i yalnız inkişaf üçün Composer ilə necə qururuq?", ["composer require --dev phpunit/phpunit", "composer install --prod phpunit", "php -S phpunit", "npm i phpunit"], 0, "--dev production paketlərini yüngül saxlayır."),
+    q("PHP-FIG tərəfindən qəbul edilən rəsmi kod üslubu standartı?", ["PSR-12", "HTML5", "SQL99", "CSS3"], 0, "4 boşluq indentasiya və vahid formatlama verir."),
+    q("İnkişaf mühitində bütün xəbərdarlıqları göstərmək üçün?", ["error_reporting(E_ALL)", "error_reporting(0)", "display_errors(false)", "ignore_errors(true)"], 0, "Gizli bug-ları erkən tapmağa kömək edir."),
+    q("PHPUnit test metodlarının adı adətən nə ilə başlamalıdır?", ["test", "run", "check", "do"], 0, "Məsələn, public function testSum(): void.")
+  ];
 })();

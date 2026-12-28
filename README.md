@@ -2,10 +2,10 @@
   <img src="assets/hero-php.svg" alt="PHP Zero to Hero kod pəncərəsi illüstrasiyası" width="280">
 
   <h1>🐘 PHP 8 — Zero to Hero İnteraktiv Dərsliyi</h1>
-  <p><strong>Sıfırdan başlayanlar üçün Azərbaycan dilində tam oflayn (<code>file://</code>) interaktiv PHP 8 dərsliyi, lüğət, 54 arayış qeydi və brauzerdaxili çıxış simulyatoru.</strong></p>
+  <p><strong>Sıfırdan başlayanlar üçün Azərbaycan dilində tam oflayn (<code>file://</code>) interaktiv PHP 8 dərsliyi, lüğət, 72 arayış qeydi və brauzerdaxili çıxış simulyatoru.</strong></p>
 
   <p>
-    <strong>7 bölmə</strong> · <strong>28 dərs (0-dan Hero-ya)</strong> · <strong>140 qarışdırılan test</strong> · <strong>54 arayış qeydi</strong> · <strong>PHP Simulyatoru</strong>
+    <strong>8 bölmə</strong> · <strong>36 dərs (0-dan Hero-ya)</strong> · <strong>180 qarışdırılan test</strong> · <strong>72 arayış qeydi</strong> · <strong>PHP Simulyatoru</strong>
   </p>
 
   <p>
@@ -20,13 +20,13 @@
 - **Tam 0-dan başlanğıc:** *"PHP nədir və serverdə necə işləyir?"* dərsindən başlayıb **OOP, PDO/MySQL, SQLi/XSS təhlükəsizliyi, `password_hash` və Docker Deploy**-a qədər aparır.
 - **Yeni terminlər (Sadə lüğət):** Hər dərsdə çətin terminlər (*Backend, var_dump, Concatenation, Superglobal, XSS, HttpOnly, REST API, DSN, SQL Injection, CRUD, PHP-FPM*) aydın izah olunur.
 - **PHP Çıxış Simulyatoru (`#simulator`):** Təhlükəsiz, brauzerdaxili simulyator (`eval` yoxdur; real PHP serveri icra etmir) — 6 hazır şablon (*Salam & Dəyişən*, *Nöqtə (.) & Şərt*, *JSON API*, *PDO Təhlükəsiz Sorğu*, *XSS Qorunması*, *Parol Hash*).
-- **140 qarışdırılan test sualı:** Hər dərsdə 5 sual, variantlar hər cəhddə qarışdırılır, klaviaturada `1–4` işləyir.
-- **54 arayış qeydi (`#arayis`):** Core (18), Web & OOP (18), DB & Auth (18) + `Ctrl+K` / `/` axtarış palitrası.
+- **180 qarışdırılan test sualı:** Hər dərsdə 5 sual, variantlar hər cəhddə qarışdırılır, klaviaturada `1–4` işləyir.
+- **72 arayış qeydi (`#arayis`):** Core, Web & OOP, DB/Auth & Hero + `Ctrl+K` / `/` axtarış palitrası.
 - **Müasir UI/UX:** Ambient grid fonu, glassmorphic sticky header, track rəng zolaqları (**Core**, **Web**, **DB**), breadcrumb, pəncərə çərçivəli simulyator, `320px → 1366px+` sıfır overflow, bütün toxunma sahələri `≥ 48px`, Dark/Light tema.
 
 ---
 
-## 🗺️ Öyrənmə yol xəritəsi (7 bölmə, 28 dərs)
+## 🗺️ Öyrənmə yol xəritəsi (8 bölmə, 36 dərs)
 
 ```mermaid
 flowchart LR
@@ -35,7 +35,8 @@ flowchart LR
     B2 --> B3["3. Veb & Təhlükəsizlik<br/>(Dərs 13–18)"]
     B3 --> B4["4. PHP 8 OOP<br/>(Dərs 19–20)"]
     B4 --> B5["5. PDO & Auth<br/>(Dərs 21–26)"]
-    B5 --> B6["6. Deploy & Hero Yolu<br/>(Dərs 27–28)"]
+    B5 --> B6["6. Deploy & Yol<br/>(Dərs 27–28)"]
+    B6 --> B7["7. Hero Səviyyəsi<br/>(Dərs 29–36)"]
 ```
 
 ## 📊 Məzmun paylanması
@@ -46,9 +47,8 @@ pie showData
     "Core Dərsləri (12)" : 12
     "Web & OOP Dərsləri (8)" : 8
     "DB, Auth & Deploy (8)" : 8
-    "Arayış: Core (18)" : 18
-    "Arayış: Web & OOP (18)" : 18
-    "Arayış: DB & Auth (18)" : 18
+    "Hero Dərsləri (8)" : 8
+    "Arayış Qeydləri (72)" : 72
 ```
 
 ## 🔒 Təhlükəsizlik axını (PDO & Auth)

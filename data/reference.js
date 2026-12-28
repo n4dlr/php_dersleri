@@ -63,6 +63,26 @@ window.PhpGuide = window.PhpGuide || { sections: [], lessons: [], quizzes: {}, r
     r("$stmt->fetchAll()", "db", "Bütün nəticələri qaytarır.", "$stmt->fetchAll()", 25),
     r("password_hash()", "db", "Güclü bcrypt parol hash-i.", "password_hash($p, PASSWORD_DEFAULT)", 26),
     r("password_verify()", "db", "Parolu hash ilə yoxlayır.", "password_verify($p, $hash)", 26),
-    r("display_errors=Off", "db", "Production-da xətanı gizlədir.", "display_errors = Off", 27)
+    r("display_errors=Off", "db", "Production-da xətanı gizlədir.", "display_errors = Off", 27),
+
+    /* Hero & Production (18) */
+    r("php -S", "db", "Daxili lokal inkişaf serverini açır.", "php -S localhost:8000 -t public", 29),
+    r("php -l", "db", "Faylda sintaksis xətasını yoxlayır.", "php -l index.php", 29),
+    r("php -m", "db", "Aktiv PHP genişlənmələrini göstərir.", "php -m", 29),
+    r("$_FILES", "web", "Yüklənmiş faylların məlumat massivi.", "$_FILES['avatar']['tmp_name']", 30),
+    r("finfo", "web", "Faylın real MIME tipini oxuyur.", "(new finfo(FILEINFO_MIME_TYPE))->file($p)", 30),
+    r("move_uploaded_file()", "web", "Yüklənmiş faylı təhlükəsiz köçürür.", "move_uploaded_file($tmp, $dest)", 30),
+    r("random_bytes()", "web", "Kriptoqrafik təsadüfi baytlar yaradır.", "bin2hex(random_bytes(32))", 31),
+    r("hash_equals()", "web", "Timing attack-a qarşı sətir müqayisəsi.", "hash_equals($a, $b)", 31),
+    r("enum", "core", "PHP 8.1+ sabit dəyər siyahısı.", "enum Role: string { case Admin = 'admin'; }", 32),
+    r("trait", "core", "Ortaq metodları siniflərdə paylaşır.", "trait HasSlug {}", 32),
+    r("abstract class", "core", "Birbaşa new edilməyən baza sinfi.", "abstract class Controller {}", 32),
+    r("parse_url()", "web", "URL-dən təmiz path hissəsini ayırır.", "parse_url($uri, PHP_URL_PATH)", 33),
+    r("http_response_code()", "web", "HTTP status kodunu təyin edir.", "http_response_code(404);", 33),
+    r("beginTransaction()", "db", "PDO atomik əməliyyatı başladır.", "$pdo->beginTransaction();", 34),
+    r("commit() / rollBack()", "db", "Transaction-u təsdiqləyir və ya geri alır.", "$pdo->rollBack();", 34),
+    r("PDO::PARAM_INT", "db", "LIMIT/OFFSET-i int kimi bağlayır.", "$s->bindValue(':l', 10, PDO::PARAM_INT)", 34),
+    r("curl_init()", "web", "Xarici API HTTP sorğusu başladır.", "$ch = curl_init($url);", 35),
+    r("assertSame()", "core", "PHPUnit-də sərt (===) yoxlama.", "$this->assertSame(4, 2 + 2);", 36)
   ];
 })();
