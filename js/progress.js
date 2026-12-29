@@ -3,9 +3,27 @@
   var PG = window.PhpGuide = window.PhpGuide || {};
   var KEY = "php-guide-progress-v1";
   var THEME_KEY = "php-guide-theme";
-  function defaults() { return { completedLessons: {}, completedTasks: {}, quizScores: {}, lastLessonId: 1 }; }
+  var SCHEMA_VERSION = 2;
+  function defaults() { return { version: SCHEMA_VERSION, completedLessons: {}, completedTasks: {}, quizScores: {}, lastLessonId: 1 }; }
+  function isSafeKey(k) { return k !== "__proto__" && k !== "constructor" && k !== "prototype"; }
+  function sanitizeMap(obj) {
+    var out = {};
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return out;
+    Object.keys(obj).forEach(function (k) { if (isSafeKey(k)) out[k] = obj[k]; });
+    return out;
+  }
+  function sanitizeState(p) {
+    var d = defaults();
+    if (!p || typeof p !== "object" || Array.isArray(p)) return d;
+    d.completedLessons = sanitizeMap(p.completedLessons);
+    d.completedTasks = sanitizeMap(p.completedTasks);
+    d.quizScores = sanitizeMap(p.quizScores);
+    d.lastLessonId = typeof p.lastLessonId === "number" && p.lastLessonId >= 1 ? Math.floor(p.lastLessonId) : 1;
+    d.version = SCHEMA_VERSION;
+    return d;
+  }
   var state = defaults();
-  try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); if (p && typeof p === "object") state = Object.assign(defaults(), p); } } catch (e) {}
+  try { var raw = localStorage.getItem(KEY); if (raw) { state = sanitizeState(JSON.parse(raw)); } } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch (e) { return false; } }
   PG.progress = {
     getTheme: function () { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } },
@@ -20,6 +38,15 @@
     getTasksDoneCount: function () { return Object.keys(state.completedTasks).length; },
     getAllQuizScores: function () { return state.quizScores; },
     setQuizScore: function (id, score, total) { state.quizScores[id] = { score: score, total: total }; return save(); },
+    exportData: function () { return JSON.stringify(state, null, 2); },
+    importData: function (jsonStr) {
+      try {
+        var parsed = JSON.parse(jsonStr);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return { ok: false, error: "Yanlış JSON strukturu." };
+        state = sanitizeState(parsed); save();
+        return { ok: true };
+      } catch (e) { return { ok: false, error: "JSON oxuna bilmədi: " + e.message }; }
+    },
     resetAll: function () { state = defaults(); return save(); }
   };
 })();

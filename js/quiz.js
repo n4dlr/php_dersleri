@@ -38,7 +38,7 @@
         var k = document.createElement("span"); k.className = "quiz-opt__key"; k.textContent = String(oi + 1);
         var sp = document.createElement("span"); sp.textContent = txt;
         b.appendChild(k); b.appendChild(sp);
-        b.addEventListener("click", function () { answers[idx] = oi; render(); });
+        b.addEventListener("click", function () { if (done) return; answers[idx] = oi; render(); });
         opts.appendChild(b);
       });
       fb.textContent = has ? ((ch === q.answer ? "Doğrudur! " : "Bu dəfə uyğun gəlmədi. ") + q.explanation) : "Variantlar hər cəhddə qarışdırılır (1–4 düymələri işləyir).";
@@ -56,7 +56,7 @@
       render();
     });
     container.setAttribute("tabindex", "-1");
-    container.addEventListener("keydown", function (e) { if (e.key >= "1" && e.key <= "4") { var i = Number(e.key) - 1; if (i < active[idx].options.length) { answers[idx] = i; render(); } } });
+    container.addEventListener("keydown", function (e) { if (done) return; if (e.key >= "1" && e.key <= "4") { var i = Number(e.key) - 1; if (i < active[idx].options.length) { answers[idx] = i; render(); } } });
     render();
   }
   PG.quiz = { prepareQuestions: prepareQuestions, mountQuiz: mountQuiz };

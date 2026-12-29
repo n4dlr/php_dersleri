@@ -211,14 +211,37 @@
       }
     }
 
+    function findMatchingBrace(startIdx, idxEnd) {
+      var depth = 0;
+      for (var k = startIdx; k < idxEnd; k++) {
+        var t = lines[k].trim();
+        var opens = (t.match(/\{/g) || []).length;
+        var closes = (t.match(/\}/g) || []).length;
+        depth += opens - closes;
+        if (depth === 0) return k;
+      }
+      return -1;
+    }
+
     function runBlock(idxStart, idxEnd) {
       var i = idxStart;
       while (i < idxEnd) {
         var ln = lines[i].trim();
+        if (/^(while|for|switch|function|class)\b/.test(ln)) {
+          out.push("[Simulyator xəbərdarlığı] '" + ln.split(/[\s(]/)[0] + "' konstruksiyası bu yüngül simulyatorda dəstəklənmir. Real icra üçün lokal 'php -S localhost:8000' istifadə et.\n");
+          if (ln.indexOf("{") !== -1) {
+            var skipEnd = findMatchingBrace(i, idxEnd);
+            i = skipEnd !== -1 ? skipEnd + 1 : idxEnd;
+          } else { i++; }
+          continue;
+        }
         var mFor = ln.match(/^foreach\s*\(\s*\$([a-zA-Z_]\w*)\s+as\s+\$([a-zA-Z_]\w*)\s*\)\s*\{$/);
         if (mFor) {
-          var endF = i + 1;
-          while (endF < idxEnd && lines[endF].trim() !== "}") endF++;
+          var endF = findMatchingBrace(i, idxEnd);
+          if (endF === -1) {
+            out.push("[Sintaksis xətası] foreach bloku '}' ilə bağlanmayıb.\n");
+            break;
+          }
           var arr = Array.isArray(vars[mFor[1]]) ? vars[mFor[1]] : [];
           arr.forEach(function (item) {
             vars[mFor[2]] = item;
@@ -229,15 +252,22 @@
         }
         var mIf = ln.match(/^if\s*\((.+)\)\s*\{$/);
         if (mIf) {
-          var branches = [], curCond = mIf[1], curStart = i + 1, j = i + 1;
+          var branches = [], curCond = mIf[1], curStart = i + 1, j = i + 1, depth = 1, closed = false;
           while (j < idxEnd) {
             var jl = lines[j].trim();
-            var mElseIf = jl.match(/^\}\s*elseif\s*\((.+)\)\s*\{$/);
-            var mElse = /^\}\s*else\s*\{$/.test(jl);
-            if (mElseIf) { branches.push({ cond: curCond, s: curStart, e: j }); curCond = mElseIf[1]; curStart = j + 1; }
-            else if (mElse) { branches.push({ cond: curCond, s: curStart, e: j }); curCond = null; curStart = j + 1; }
-            else if (jl === "}") { branches.push({ cond: curCond, s: curStart, e: j }); break; }
+            if (depth === 1) {
+              var mElseIf = jl.match(/^\}\s*elseif\s*\((.+)\)\s*\{$/);
+              var mElse = /^\}\s*else\s*\{$/.test(jl);
+              if (mElseIf) { branches.push({ cond: curCond, s: curStart, e: j }); curCond = mElseIf[1]; curStart = j + 1; j++; continue; }
+              if (mElse) { branches.push({ cond: curCond, s: curStart, e: j }); curCond = null; curStart = j + 1; j++; continue; }
+              if (jl === "}") { branches.push({ cond: curCond, s: curStart, e: j }); closed = true; break; }
+            }
+            depth += (jl.match(/\{/g) || []).length - (jl.match(/\}/g) || []).length;
             j++;
+          }
+          if (!closed) {
+            out.push("[Sintaksis xətası] if bloku '}' ilə bağlanmayıb.\n");
+            break;
           }
           for (var b = 0; b < branches.length; b++) {
             if (branches[b].cond === null || evalCond(branches[b].cond)) {
