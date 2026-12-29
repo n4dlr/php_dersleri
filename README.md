@@ -30,7 +30,7 @@
 | İmkan | Təsvir |
 |---|---|
 | **Tam 0-dan Hero-ya (36 dərs)** | *"PHP nədir və serverdə necə işləyir?"* mövzusundan **OOP, `enum`/`trait`, MVC/Router, PDO Transaction/JOIN, CSRF, `$_FILES`, cURL, PHPUnit və Docker Deploy**-a qədər. |
-| **PHP Çıxış Simulyatoru (`#simulator`)** | Təhlükəsiz brauzerdaxili simulyator (`eval` yoxdur) — **6 hazır şablon**: *Salam & Dəyişən*, *Nöqtə (.) & Şərt*, *JSON API*, *PDO Təhlükəsiz Sorğu*, *XSS Qorunması*, *Parol Hash*. |
+| **PHP Çıxış Simulyatoru (`#simulator`)** | Təhlükəsiz brauzerdaxili simulyator (`eval` yoxdur) — **9 hazır şablon**: *Salam & Dəyişən*, *Nöqtə (.) & Şərt*, *JSON API*, *PDO Təhlükəsiz Sorğu*, *XSS Qorunması*, *Parol Hash*. |
 | **Sadə lüğət (Glossary)** | Hər dərsdə çətin terminlər (*Backend, Superglobal, XSS, CSRF, DSN, SQL Injection, CRUD, Backed Enum, Front Controller, PHP-FPM*) aydın dildə izah olunur. |
 | **180 qarışdırılan test** | 36 × 5 sual, variantlar hər göstərişdə qarışdırılır, klaviaturada `1–4` işləyir. |
 | **72 arayış qeydi (`#arayis`)** | Core, Web/OOP və DB/Auth kateqoriyaları + `Ctrl+K` / `/` sürətli axtarış palitrası. |
@@ -133,6 +133,19 @@ cd php_dersleri
 | <kbd>Esc</kbd> | Açıq pəncərəni bağla |
 
 > **Qeyd:** Simulyator real PHP serveri icra etmir — tədris məqsədli təhlükəsiz brauzerdaxili simulyasiyadır.
+
+---
+
+## ✅ Test, CI və Sənədlər
+
+```bash
+node scripts/validate.js
+```
+
+- **Avtomatik CI:** `.github/workflows/ci.yml` hər `push` və `pull_request`-də sintaksis, link, təhlükəsizlik (`eval`/`new Function`/`innerHTML`), quiz bütövlüyü və qarışdırma məntiqini yoxlayır.
+- **Simulyator təkmilləşdirmələri:** riyazi hesab (`+ - * / %`), nested `if`/`elseif`/`else` və `foreach` (dərinlik sayğaclı parser), `trim`/`strlen`/`strtoupper`/`strtolower`/`count`, **9 şablon**, **5 avtomatik tapşırıq** və dəstəklənməyən konstruksiyalar (`while`/`for`/`switch`/`function`/`class`) üçün xəbərdarlıq.
+- **Yaddaş:** `js/progress.js` — `SCHEMA_VERSION = 2`, `exportData()` / `importData()`, prototype-pollution qoruması və in-memory fallback.
+- **Əlavə sənədlər:** [AUDIT_REPORT.md](AUDIT_REPORT.md) · [TESTING.md](TESTING.md) · [SECURITY.md](SECURITY.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [CHANGELOG.md](CHANGELOG.md)
 
 ---
 
