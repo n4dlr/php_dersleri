@@ -1,4 +1,4 @@
-/* Automated static, security, and quiz integrity validator */
+/* Phase 2 Strict Static, Security & Quiz Validator (outputs validation-report.json) */
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -7,9 +7,22 @@ const { execFileSync } = require("child_process");
 
 const base = path.resolve(__dirname, "..");
 const errors = [];
+const report = {
+  repository: "php_dersleri",
+  totalLessons: 0,
+  totalQuizGroups: 0,
+  totalQuestions: 0,
+  invalidQuestions: 0,
+  duplicateIds: 0,
+  duplicateQuestions: 0,
+  duplicateOptions: 0,
+  missingAnswers: 0,
+  invalidCorrectAnswers: 0,
+  status: "FAIL"
+};
 
-// 1. Check JS syntax
-for (const dir of ["data", "js"]) {
+// 1. JS syntax checks
+for (const dir of ["data", "js", "scripts"]) {
   const fullDir = path.join(base, dir);
   if (!fs.existsSync(fullDir)) continue;
   for (const f of fs.readdirSync(fullDir).filter(x => x.endsWith(".js"))) {
@@ -19,7 +32,7 @@ for (const dir of ["data", "js"]) {
   }
 }
 
-// 2. Check index.html local references & duplicate IDs
+// 2. HTML local refs & duplicate IDs
 const html = fs.readFileSync(path.join(base, "index.html"), "utf8");
 for (const m of html.matchAll(/(?:src|href)="([^"#?]+)"/g)) {
   const ref = m[1];
@@ -27,8 +40,9 @@ for (const m of html.matchAll(/(?:src|href)="([^"#?]+)"/g)) {
   if (!fs.existsSync(path.join(base, ref))) errors.push(`Missing local reference in index.html: ${ref}`);
 }
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
-const dupIds = ids.filter((id, i) => ids.indexOf(id) !== i);
-if (dupIds.length) errors.push(`Duplicate IDs in index.html: ${[...new Set(dupIds)].join(", ")}`);
+const dupIds = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+report.duplicateIds = dupIds.length;
+if (dupIds.length) errors.push(`Duplicate IDs in index.html: ${dupIds.join(", ")}`);
 
 // 3. Static security scan on js/*.js
 for (const f of fs.readdirSync(path.join(base, "js")).filter(x => x.endsWith(".js"))) {
@@ -38,50 +52,61 @@ for (const f of fs.readdirSync(path.join(base, "js")).filter(x => x.endsWith(".j
   }
 }
 
-// 4. Data & quiz integrity
+// 4. Strict Data & Quiz Integrity
 const ctx = { window: { PhpGuide: { sections: [], lessons: [], quizzes: {}, refs: [], commands: [] } } };
 const dataFiles = ["lessons-core.js","lessons-web.js","lessons-db.js","lessons-hero.js","reference.js","quizzes.js"];
 for (const f of dataFiles) vm.runInNewContext(fs.readFileSync(path.join(base, "data", f), "utf8"), ctx, { filename: f });
 const g = ctx.window.PhpGuide;
 const lessonIds = new Set((g.lessons || []).map(l => l.id));
-let totalQ = 0;
-for (const [lid, list] of Object.entries(g.quizzes || {})) {
+report.totalLessons = lessonIds.size;
+const quizEntries = Object.entries(g.quizzes || {});
+report.totalQuizGroups = quizEntries.length;
+
+for (const [lid, list] of quizEntries) {
   const id = Number(lid);
   if (!lessonIds.has(id)) errors.push(`Orphan quiz for missing lesson #${id}`);
-  const seen = new Set();
+  const seenQ = new Set();
   for (const [qi, q] of list.entries()) {
-    totalQ++;
-    if (!q.q || !q.q.trim()) errors.push(`Empty question in lesson #${id}[${qi}]`);
-    if (!Array.isArray(q.options) || q.options.length < 2) errors.push(`Too few options in lesson #${id}[${qi}]`);
-    if (typeof q.answer !== "number" || q.answer < 0 || q.answer >= (q.options || []).length) errors.push(`Invalid answer index in lesson #${id}[${qi}]`);
-    const key = (q.q || "").trim().toLowerCase();
-    if (seen.has(key)) errors.push(`Duplicate question in lesson #${id}: ${q.q}`);
-    seen.add(key);
+    report.totalQuestions++;
+    let invalid = false;
+    if (!q.q || !q.q.trim()) { errors.push(`Empty question #${id}[${qi}]`); invalid = true; }
+    if (!Array.isArray(q.options) || q.options.length < 2) { errors.push(`Too few options #${id}[${qi}]`); invalid = true; }
+    else {
+      const optNorm = q.options.map(o => String(o || "").trim());
+      if (new Set(optNorm).size !== optNorm.length) { report.duplicateOptions++; errors.push(`Duplicate option in #${id}[${qi}]`); invalid = true; }
+    }
+    if (typeof q.answer !== "number") { report.missingAnswers++; errors.push(`Missing answer #${id}[${qi}]`); invalid = true; }
+    else if (q.answer < 0 || q.answer >= (q.options || []).length || !String((q.options || [])[q.answer] || "").trim()) {
+      report.invalidCorrectAnswers++; errors.push(`Invalid correct answer #${id}[${qi}]`); invalid = true;
+    }
+    const qKey = (q.q || "").trim().toLowerCase();
+    if (seenQ.has(qKey)) { report.duplicateQuestions++; errors.push(`Duplicate question #${id}: ${q.q}`); invalid = true; }
+    seenQ.add(qKey);
+    if (invalid) report.invalidQuestions++;
   }
 }
 for (const id of lessonIds) {
   if (!g.quizzes[id] || !g.quizzes[id].length) errors.push(`Missing quiz for lesson #${id}`);
 }
 
-// 5. Quiz shuffle integrity check (if js/quiz.js exports prepareQuestions)
-try {
-  vm.runInNewContext(fs.readFileSync(path.join(base, "js", "quiz.js"), "utf8"), ctx, { filename: "quiz.js" });
-  if (g.quiz && typeof g.quiz.prepareQuestions === "function") {
-    for (const [lid, orig] of Object.entries(g.quizzes || {})) {
-      const prep = g.quiz.prepareQuestions(orig);
-      orig.forEach((o, i) => {
-        if (o.options[o.answer] !== prep[i].options[prep[i].answer]) {
-          errors.push(`Shuffle mismatch in lesson #${lid}[${i}]`);
-        }
-      });
-    }
+// 5. Quiz shuffle integrity (must NOT swallow errors silently)
+vm.runInNewContext(fs.readFileSync(path.join(base, "js", "quiz.js"), "utf8"), ctx, { filename: "quiz.js" });
+if (g.quiz && typeof g.quiz.prepareQuestions === "function") {
+  for (const [lid, orig] of quizEntries) {
+    const prep = g.quiz.prepareQuestions(orig);
+    orig.forEach((o, i) => {
+      if (o.options[o.answer] !== prep[i].options[prep[i].answer]) {
+        errors.push(`Shuffle mismatch #${lid}[${i}]`);
+      }
+    });
   }
-} catch (e) {
-  /* quiz.js may require DOM in some repos */
 }
+
+report.status = errors.length === 0 ? "PASS" : "FAIL";
+fs.writeFileSync(path.join(base, "validation-report.json"), JSON.stringify(report, null, 2) + "\n");
 
 if (errors.length) {
   console.error("VALIDATION FAILED:\n - " + errors.join("\n - "));
   process.exit(1);
 }
-console.log(`PASS [php_dersleri]: sections=${g.sections.length}, lessons=${g.lessons.length}, refs=${(g.refs.length || g.commands.length)}, quizzes=${totalQ}, errors=0`);
+console.log("PASS [php_dersleri]: " + JSON.stringify(report));

@@ -1,0 +1,13 @@
+{
+  "repository": "php_dersleri",
+  "totalLessons": 36,
+  "totalQuizGroups": 36,
+  "totalQuestions": 180,
+  "invalidQuestions": 0,
+  "duplicateIds": 0,
+  "duplicateQuestions": 0,
+  "duplicateOptions": 0,
+  "missingAnswers": 0,
+  "invalidCorrectAnswers": 0,
+  "status": "PASS"
+}

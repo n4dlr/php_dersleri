@@ -1,8 +1,8 @@
-name: Quality & Validation CI
+name: Phase 2 Quality & Security CI
 
 on:
   push:
-    branches: [ main, "audit/**" ]
+    branches: [ main, "audit/**", "phase2/**" ]
   pull_request:
     branches: [ main ]
 
@@ -14,5 +14,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Run zero-dependency validator & quiz audit
+      - name: Strict static, security & quiz validation
         run: node scripts/validate.js
+      - name: Upload validation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-report
+          path: validation-report.json
